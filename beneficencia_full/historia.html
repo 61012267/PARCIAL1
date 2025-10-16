@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Historia | SBC</title>
+  <!-- Bootstrap y Fuentes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/d9cdfd874a.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  
+  <link rel="stylesheet" href="css/historia.css">
+  <script src="https://kit.fontawesome.com/d9cdfd874a.js" crossorigin="anonymous"></script>
+   <!-- AOS Animaciones -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="img/logo.png" alt="logo" width="44" height="44" class="rounded-3">
+        <span>SBC</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="directorio.html">Directorio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Servicios</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="servicios/alimentaria.html">Asistencia Alimentaria</a></li>
+              <li><a class="dropdown-item" href="servicios/ayuda.html">Ayuda Social</a></li>
+              <li><a class="dropdown-item" href="servicios/cementerio.html">Cementerio y Nichos</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/mesapartes.html">Mesa de partes</a></li>
+          <li class="nav-item"><a class="nav-link" href="/donacion.html">Donacion</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-outline-primary" href="servicios/cementerio.html">Comprar Nicho</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Bienvenidos</h1>
+    <p>Somos una sociedad que ayuda a las personas más vulnerables, brindando apoyo mediante nuestros servicios, acompañamiento y solidaridad. Nuestra misión es construir esperanza.</p>
+  </header>
+
+  <section class="special">
+    <h2>Visión, Misión, Valores</h2>
+    <p>Estos son nuestros pilares</p>
+    <div class="special__grid">
+      <div class="special__card">
+        <img src="img/vision.jpeg" alt="Visión">
+        <h4>Visión</h4>
+      </div>
+      <div class="special__card">
+        <img src="img/mision.jpeg" alt="Misión">
+        <h4>Misión</h4>
+      </div>
+      <div class="special__card">
+        <img src="img/valor.jpg" alt="Valores">
+        <h4>Valores</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="explore">
+    <div class="explore__image">
+      <img src="img/fin.jpeg" alt="Comienzos">
+    </div>
+    <div class="explore__content">
+      <h1>Nuestros comienzos</h1>
+      <p>Fundada en 1907, la Beneficencia San Esperanza nació con la finalidad de ayudar a los más necesitados. Hoy seguimos creciendo y extendiendo la mano a quienes más lo requieren.</p>
+      <button class="btn">Ver más <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="banner__card">
+      <span class="banner__icon"><i class="fa-solid fa-dollar-sign"></i></span>
+      <h4>Financiamiento</h4>
+      <p>El financiamiento se obtiene del Estado y de los negocios como el Cementerio. Un 30% se destina a servicios, 40% a obras y 30% a gestión administrativa.</p>
+      <a href="#">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="banner__card">
+      <span class="banner__icon"><i class="fa-solid fa-people-group"></i></span>
+      <h4>Asociaciones</h4>
+      <p>Trabajamos con la Municipalidad, ONG e Iglesia de Concepción para identificar y ayudar a personas en situación de pobreza mediante asistencia alimentaria y económica.</p>
+      <a href="#">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="banner__card">
+      <span class="banner__icon"><i class="fa-solid fa-person-shelter"></i></span>
+      <h4>Personas Vulnerables</h4>
+      <p>Brindamos apoyo a niños, ancianos, migrantes y personas con discapacidad, en conjunto con otras beneficencias y organizaciones solidarias.</p>
+      <a href="#">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sociedad de Beneficencia San Esperanza — Todos los derechos reservados.
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // 🎬 Animaciones al hacer scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.special, .special__card, .explore__image, .explore__content, .banner__card')
+      .forEach(el => observer.observe(el));
+
+      AOS.init({ duration: 1000, once: true });
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.navbar');
+      if (window.scrollY > 80) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+  </script>
+</body>
+</html>

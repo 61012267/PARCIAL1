@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de Partes Virtual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset y tipografía */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'poppins';
+    }
+
+    body {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      max-width: 700px;
+      width: 100%;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2575fc;
+    }
+
+    .tabla-contenedor {
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background-color: #2575fc;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+      transition: background 0.3s;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button#btn-agregar {
+      background-color: #2575fc;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button#btn-agregar:hover {
+      background-color: #6a11cb;
+    }
+
+    .btn-principal {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background-color: #ff6b6b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .btn-principal:hover {
+      background-color: #ff4757;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mesa de Partes Virtual</h1>
+
+    <div class="tabla-contenedor">
+      <table id="tabla-partes">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Remitente</th>
+            <th>Asunto</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla">
+          <!-- Filas se agregarán dinámicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <form id="formulario">
+      <div class="form-group">
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" required>
+      </div>
+
+      <div class="form-group">
+        <label for="remitente">Remitente:</label>
+        <input type="text" id="remitente" placeholder="Nombre del remitente" required>
+      </div>
+
+      <div class="form-group">
+        <label for="asunto">Asunto:</label>
+        <input type="text" id="asunto" placeholder="Asunto del documento" required>
+      </div>
+
+      <button type="submit" id="btn-agregar">Agregar</button>
+    </form>
+
+    <a href="/index.html" class="btn-principal">Página principal</a>
+  </div>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const cuerpoTabla = document.getElementById('cuerpo-tabla');
+
+    formulario.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fecha = document.getElementById('fecha').value;
+      const remitente = document.getElementById('remitente').value.trim();
+      const asunto = document.getElementById('asunto').value.trim();
+
+      if (fecha && remitente && asunto) {
+        agregarFila(fecha, remitente, asunto);
+        formulario.reset();
+      }
+    });
+
+    function agregarFila(fecha, remitente, asunto) {
+      const fila = document.createElement('tr');
+
+      fila.innerHTML = `
+        <td>${fecha}</td>
+        <td>${remitente}</td>
+        <td>${asunto}</td>
+        <td>
+          <button class="btn-eliminar">Eliminar</button>
+        </td>
+      `;
+
+      cuerpoTabla.appendChild(fila);
+
+      const btnEliminar = fila.querySelector('.btn-eliminar');
+      btnEliminar.addEventListener('click', () => {
+        fila.remove();
+      });
+    }
+  </script>
+</body>
+</html>

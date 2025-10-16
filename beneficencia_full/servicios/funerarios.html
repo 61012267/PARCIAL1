@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios Funerarios - SBC</title>
+
+  <!-- Bootstrap + Iconos + AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/d9cdfd874a.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #f7faff, #ffffff);
+      overflow-x: hidden;
+      color: #0b2545;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #fff !important;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #0077e6 !important;
+    }
+
+    .nav-link {
+      color: #0b2545 !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover { color: #0077e6 !important; }
+
+    /* Hero */
+    header {
+      background: url('/img/fondo.jpg') center/cover no-repeat;
+      height: 45vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    header h1 {
+      position: relative;
+      z-index: 2;
+      font-weight: 700;
+      font-size: 2.6rem;
+      animation: fadeInDown 1s ease;
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Tarjetas */
+    .info-section { padding: 70px 0; }
+    .info-card {
+      border: none; border-radius: 18px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+      transition: all .4s ease;
+      overflow: hidden; background: #fff;
+    }
+    .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .info-card img {
+      width: 100%; height: 190px; object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .info-card:hover img { transform: scale(1.05); }
+
+    /* Formulario */
+    .form-section {
+      background: linear-gradient(180deg, #eef5ff, #ffffff);
+      padding: 80px 20px;
+    }
+    .contenedor {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+      max-width: 950px;
+      margin: auto;
+    }
+    .zone-option {
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all .3s ease;
+      cursor: pointer;
+    }
+    .zone-option:hover {
+      transform: scale(1.04);
+      border-color: #0077e6;
+      box-shadow: 0 0 15px rgba(0,119,230,0.3);
+    }
+    .zone-option.selected {
+      border-color: #0077e6;
+      box-shadow: 0 0 18px rgba(0,119,230,0.4);
+    }
+    .zone-option img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+    .btn-1 {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: linear-gradient(90deg,#0056b3,#0099ff);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-1:hover {
+      background: linear-gradient(90deg,#0077e6,#00b3ff);
+      transform: scale(1.05);
+    }
+    input, select {
+      border-radius: 10px !important;
+      border: 2px solid #b3d8ff !important;
+      transition: all 0.3s ease;
+    }
+    input:focus, select:focus {
+      border-color: #0077e6 !important;
+      box-shadow: 0 0 6px rgba(0,119,230,0.3);
+    }
+
+    footer {
+      background: #0b2545;
+      color: white;
+      padding: 25px 0;
+      text-align: center;
+    }
+
+    @keyframes success {
+      0% {transform: scale(0.8); opacity: 0;}
+      100% {transform: scale(1); opacity: 1;}
+    }
+
+    @media (max-width: 768px) {
+      header h1 {font-size: 2rem;}
+      .info-card img {height: 170px;}
+      .contenedor {padding: 25px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="../index.html"><i class="fa-solid fa-dove me-2"></i>SBC</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="#info" class="nav-link">Servicios</a></li>
+        <li class="nav-item"><a href="#form" class="nav-link">Adquirir</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <h1>Servicios Funerarios SBC</h1>
+</header>
+
+<!-- Info -->
+<section id="info" class="info-section">
+  <div class="container text-center mb-5">
+    <h2 class="fw-bold mb-3" data-aos="fade-up">Nuestros Servicios</h2>
+    <p class="text-muted" data-aos="fade-up" data-aos-delay="100">Espacios y acompañamiento integral para cada familia.</p>
+  </div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="info-card">
+          <img src="/img/nicho2.jpg" alt="">
+          <div class="card-body"><h5 class="fw-bold">Nichos para Adultos</h5><p>Espacios amplios y seguros para descanso eterno.</p></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="info-card">
+          <img src="/img/pituke.jpeg" alt="">
+          <div class="card-body"><h5 class="fw-bold">Catacumbas</h5><p>Áreas subterráneas tradicionales con solemnidad.</p></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="info-card">
+          <img src="/img/nichossssssssssss.jpeg" alt="">
+          <div class="card-body"><h5 class="fw-bold">Mausoleos</h5><p>Diseños familiares con detalles únicos y personalización.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Formulario -->
+<section id="form" class="form-section">
+  <div class="contenedor" data-aos="fade-up">
+    <h2 class="fw-bold text-center mb-4">Reserva o Adquiere tu Servicio</h2>
+    <p class="text-center text-muted mb-4">Complete los datos requeridos para continuar.</p>
+
+    <form id="formularioCompra">
+      <!-- Datos personales -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">Nombres:</label>
+          <input type="text" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Apellidos:</label>
+          <input type="text" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">DNI:</label>
+          <input type="text" class="form-control" maxlength="8" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Teléfono:</label>
+          <input type="tel" class="form-control" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Correo electrónico:</label>
+          <input type="email" class="form-control" required>
+        </div>
+      </div>
+
+      <!-- Selección de servicio -->
+      <label for="servicio">Seleccione un servicio:</label>
+      <select id="servicio" class="form-select mb-4" onchange="mostrarZonas()">
+        <option value="">Seleccione una opción</option>
+        <option value="nichos-adultos">Nichos para adultos</option>
+        <option value="catacumbas">Catacumbas</option>
+        <option value="mausoleos">Mausoleos</option>
+      </select>
+
+      <div id="zonasContainer" class="row g-3 mb-4" style="display:none;">
+        <div class="col-md-4">
+          <div class="zone-option" onclick="seleccionarZona('santa-maria', this)">
+            <img src="/img/nicho2.jpg"><div class="p-2 text-center fw-semibold">Exaltación de la Santa Cruz</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="zone-option" onclick="seleccionarZona('san-jose', this)">
+            <img src="/img/nichossssssssssss.jpeg"><div class="p-2 text-center fw-semibold">María Auxiliadora</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="zone-option" onclick="seleccionarZona('otros', this)">
+            <img src="/img/pituke.jpeg"><div class="p-2 text-center fw-semibold">Pituque</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pago -->
+      <div id="pagoSection" style="display:none;">
+        <label for="pago" class="fw-semibold">Método de pago:</label>
+        <select id="pago" class="form-select mb-3">
+          <option value="yape">Yape</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+        <div id="precios" class="alert alert-info text-center mb-3"></div>
+
+        <!-- Subida de documentos -->
+        <h6 class="fw-semibold mt-3 mb-2">Documentos requeridos:</h6>
+        <input type="file" class="form-control mb-2" required>
+        <input type="file" class="form-control mb-3" required>
+
+        <button type="submit" class="btn btn-success w-100 fw-bold">
+          <i class="fa-solid fa-check-circle me-2"></i>Confirmar compra
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="text-center mt-4">
+    <a href="../index.html" class="btn-1"><i class="fa-solid fa-arrow-left me-2"></i>Volver al inicio</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 SBC | Servicios Funerarios</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000, once:true});
+
+let servicioSeleccionado = "";
+let zonaSeleccionada = "";
+
+function mostrarZonas(){
+  servicioSeleccionado = document.getElementById("servicio").value;
+  document.getElementById("zonasContainer").style.display = servicioSeleccionado ? "flex" : "none";
+  document.getElementById("pagoSection").style.display = "none";
+}
+
+function seleccionarZona(zona, el){
+  document.querySelectorAll(".zone-option").forEach(z=>z.classList.remove("selected"));
+  el.classList.add("selected");
+  zonaSeleccionada = zona;
+
+  const precios = {
+    "nichos-adultos": { "santa-maria": 1500, "san-jose": 1800, "otros": 1300 },
+    "catacumbas": { "santa-maria": 2500, "san-jose": 2700, "otros": 2300 },
+    "mausoleos": { "santa-maria": 4000, "san-jose": 4200, "otros": 3800 }
+  };
+
+  const precio = precios[servicioSeleccionado][zonaSeleccionada];
+  document.getElementById("precios").innerHTML = `
+    <strong>Servicio:</strong> ${servicioSeleccionado.replaceAll('-', ' ')}<br>
+    <strong>Zona:</strong> ${zonaSeleccionada.replaceAll('-', ' ')}<br>
+    <strong>Precio:</strong> S/ ${precio}.00
+  `;
+  document.getElementById("pagoSection").style.display = "block";
+}
+
+document.getElementById("formularioCompra").addEventListener("submit", e=>{
+  e.preventDefault();
+  const metodo = document.getElementById("pago").value;
+  const contenedor = document.querySelector(".contenedor");
+  contenedor.innerHTML = `
+    <div class='text-center' style='animation: success .6s ease;'>
+      <i class="fa-solid fa-circle-check fa-4x text-success mb-3"></i>
+      <h3 class="fw-bold">¡Compra realizada con éxito!</h3>
+      <p class="text-muted">Gracias por confiar en San Esperanza.<br>Tu pago con <strong>${metodo.toUpperCase()}</strong> fue procesado correctamente.</p>
+      <a href="index.html" class="btn-1 mt-3">Volver al inicio</a>
+    </div>`;
+});
+</script>
+</body>
+</html>

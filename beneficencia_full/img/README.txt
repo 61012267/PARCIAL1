@@ -1,0 +1,1 @@
+Reemplaza los archivos de imagen en la carpeta img/ con fotos reales.

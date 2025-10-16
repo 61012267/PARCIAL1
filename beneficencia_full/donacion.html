@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donaciones - Beneficencia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 30px;
+      color: #333;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .menu-desplazable {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #444;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .seccion {
+      margin-bottom: 40px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h2 {
+      color: #fff;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    h3 {
+      color: #4a4a4a;
+      margin-bottom: 10px;
+    }
+
+    .opciones {
+      display: flex;
+      justify-content: space-around;
+      margin: 15px 0 25px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .opciones label {
+      background: #f3f3f3;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .opciones label:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    input, select {
+      display: block;
+      width: 100%;
+      margin: 8px 0 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 6px #667eea;
+    }
+
+    button.btn {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    button.btn:hover {
+      background: linear-gradient(90deg, #764ba2, #667eea);
+      transform: scale(1.05);
+    }
+
+    .btn-volver {
+      display: block;
+      text-align: center;
+      background: #ff8c42;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 30px;
+      transition: 0.3s;
+    }
+
+    .btn-volver:hover {
+      background: #ff7043;
+      transform: scale(1.05);
+    }
+
+    .donacion {
+      display: none;
+      background: #fafafa;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 15px;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .info {
+      background: #eef;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-desplazable">
+    <h1 class="titulo"> Formulario de Donaciones</h1>
+
+    <!-- Donaciones Monetarias -->
+    <div id="monetaria" class="seccion">
+      <h2> Donaciones Monetarias</h2>
+      <div class="opciones">
+        <label><input type="radio" id="efectivo" name="monetary" value="efectivo"> Efectivo</label>
+        <label><input type="radio" id="transferencia" name="monetary" value="transferencia"> Transferencia Bancaria</label>
+        <label><input type="radio" id="cheque" name="monetary" value="cheque"> Cheque</label>
+      </div>
+
+      <div id="donacion-efectivo" class="donacion">
+        <h3>  Donación en Efectivo</h3>
+        <label>Cantidad a donar:</label>
+        <input type="number" placeholder="Ejemplo: 100">
+        <label>Medio de pago:</label>
+        <select>
+          <option value="efectivo">Efectivo</option>
+          <option value="tarjeta">Tarjeta de crédito/débito</option>
+        </select>
+        <label>Nombre:</label>
+        <input type="text" placeholder="Tu nombre completo">
+        <label>Correo electrónico:</label>
+        <input type="email" placeholder="ejemplo@gmail.com">
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="999 999 999">
+        <div class="botones">
+          <button class="btn enviar">Enviar</button>
+          <button class="btn reiniciar">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="donacion-transferencia" class="donacion">
+        <h3>🏦 Transferencia Bancaria</h3>
+        <label>Cantidad a transferir:</label>
+        <input type="number" placeholder="Ejemplo: 200">
+        <p class="info">
+          Envía tu comprobante al correo <a href="mailto:beneficencia@gmail.com">beneficencia@gmail.com</a><br>
+          Código de transferencia: <strong>123456</strong>
+        </p>
+        <div class="botones">
+          <button class="btn enviar">Enviar</button>
+          <button class="btn reiniciar">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="donacion-cheque" class="donacion">
+        <h3>🧾 Donación por Cheque</h3>
+        <label>Número de cheque:</label>
+        <input type="text" placeholder="Ejemplo: 00123">
+        <label>Cantidad del cheque:</label>
+        <input type="number" placeholder="Ejemplo: 300">
+        <label>Fecha de emisión:</label>
+        <input type="date">
+        <label>Nombre:</label>
+        <input type="text" placeholder="Tu nombre completo">
+        <label>Correo electrónico:</label>
+        <input type="email" placeholder="ejemplo@gmail.com">
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="999 999 999">
+        <div class="botones">
+          <button class="btn enviar">Enviar</button>
+          <button class="btn reiniciar">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donaciones de Bienes -->
+    <div id="bienes" class="seccion">
+      <h2> Donaciones de Bienes</h2>
+      <div class="opciones">
+        <label><input type="radio" id="ropa" name="bienes" value="ropa"> Ropa</label>
+        <label><input type="radio" id="alimentos" name="bienes" value="alimentos"> Alimentos</label>
+        <label><input type="radio" id="juguetes" name="bienes" value="juguetes"> Juguetes</label>
+      </div>
+
+      <div id="donacion-ropa" class="donacion">
+        <h3>👕 Donación de Ropa</h3>
+        <label>Tipo de ropa:</label>
+        <select>
+          <option>Hombre</option>
+          <option>Mujer</option>
+          <option>Niño</option>
+        </select>
+        <label>Cantidad:</label>
+        <input type="number" placeholder="Ejemplo: 10">
+        <label>Nombre:</label>
+        <input type="text" placeholder="Tu nombre">
+        <label>Correo:</label>
+        <input type="email" placeholder="ejemplo@gmail.com">
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="999 999 999">
+        <button class="btn enviar">Enviar</button>
+      </div>
+
+      <div id="donacion-alimentos" class="donacion">
+        <h3>🍞 Donación de Alimentos</h3>
+        <label>Tipo de alimento:</label>
+        <select>
+          <option>No perecederos</option>
+          <option>Perecederos</option>
+        </select>
+        <label>Cantidad:</label>
+        <input type="number" placeholder="Ejemplo: 5 cajas">
+        <label>Nombre:</label>
+        <input type="text" placeholder="Tu nombre">
+        <label>Correo:</label>
+        <input type="email" placeholder="ejemplo@gmail.com">
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="999 999 999">
+        <button class="btn enviar">Enviar</button>
+      </div>
+
+      <div id="donacion-juguetes" class="donacion">
+        <h3>🧸 Donación de Juguetes</h3>
+        <label>Tipo de juguete:</label>
+        <select>
+          <option>Muñecos</option>
+          <option>Juegos de mesa</option>
+          <option>Exteriores</option>
+        </select>
+        <label>Cantidad:</label>
+        <input type="number" placeholder="Ejemplo: 15">
+        <label>Nombre:</label>
+        <input type="text" placeholder="Tu nombre">
+        <label>Correo:</label>
+        <input type="email" placeholder="ejemplo@gmail.com">
+        <label>Teléfono:</label>
+        <input type="tel" placeholder="999 999 999">
+        <button class="btn enviar">Enviar</button>
+      </div>
+    </div>
+
+    <a href="index.html" class="btn-volver">⬅ Volver a la página principal</a>
+  </div>
+
+  <script>
+    // Mostrar/ocultar formularios
+    const opciones = {
+      efectivo: 'donacion-efectivo',
+      transferencia: 'donacion-transferencia',
+      cheque: 'donacion-cheque',
+      ropa: 'donacion-ropa',
+      alimentos: 'donacion-alimentos',
+      juguetes: 'donacion-juguetes'
+    };
+
+    for (const id in opciones) {
+      document.getElementById(id).addEventListener('change', () => {
+        Object.values(opciones).forEach(sec => document.getElementById(sec).style.display = 'none');
+        document.getElementById(opciones[id]).style.display = 'block';
+      });
+    }
+  </script>
+</body>
+</html>

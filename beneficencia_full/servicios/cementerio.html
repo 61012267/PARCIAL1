@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cementerio y Nichos - SBC</title>
+
+  <!-- Bootstrap y fuentes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/d9cdfd874a.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f9fafc 0%, #eaf2f8 50%, #fefefe 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      background: white;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: #f8f9fa;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header {
+      background: linear-gradient(135deg, #0077b6, #0096c7);
+      color: white;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    header h1 {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 2.6rem;
+    }
+
+    .plan-grid {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      align-items: center;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .seat {
+      width: 45px;
+      height: 45px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .seat:hover {
+      transform: scale(1.1);
+    }
+
+    .seat.available {
+      background-color: #caf0f8;
+    }
+
+    .seat.selected {
+      background-color: #00b4d8;
+      color: white;
+      box-shadow: 0 0 10px rgba(0,180,216,0.5);
+    }
+
+    .seat.occupied {
+      background-color: #ff6b6b;
+      color: white;
+      cursor: not-allowed;
+    }
+
+    .sticky-summary {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sticky-summary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #0077b6, #0096c7);
+      color: white;
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+    }
+
+    /* Modal personalizado */
+    .modal-content {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #0096c7;
+      color: white;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .seat {
+        width: 38px;
+        height: 38px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+      <img src="../img/logo.png" alt="logo" style="width:44px;height:44px;border-radius:8px;">
+      <span class="fw-bold text-primary">SBC</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu4">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu4">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="../index.html#servicios-resumen">Volver</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="pt-5 mt-5 text-center" data-aos="fade-down">
+  <div class="container py-5">
+    <h1 class="fw-bold mb-3">Cementerio y Nichos</h1>
+    <p class="lead text-light">Elige tu espacio de descanso eterno con paz, respeto y transparencia.</p>
+  </div>
+</header>
+
+<section class="py-5 fade-in">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <!-- Mapa de Nichos -->
+      <div class="col-lg-8" data-aos="fade-right">
+        <div class="card p-3 shadow-sm border-0">
+          <div class="d-flex flex-wrap gap-2 mb-3 align-items-center justify-content-center">
+            <label>Filas: <input id="rows" type="number" min="3" max="12" value="6" class="form-control form-control-sm" style="width:80px"></label>
+            <label>Columnas: <input id="cols" type="number" min="4" max="20" value="10" class="form-control form-control-sm" style="width:80px"></label>
+            <button id="generate" class="btn btn-outline-primary btn-sm">Generar</button>
+            <button id="randomOccupy" class="btn btn-outline-danger btn-sm">Aleatorizar</button>
+          </div>
+          <div id="planGrid" class="plan-grid"></div>
+          <div class="mt-3 d-flex gap-3 justify-content-center">
+            <span class="badge bg-info text-dark">Disponible</span>
+            <span class="badge bg-primary">Seleccionado</span>
+            <span class="badge bg-danger">Ocupado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel lateral -->
+      <div class="col-lg-4" data-aos="fade-left">
+        <div class="sticky-summary">
+          <h5 class="fw-semibold mb-3 text-primary">Resumen de Compra</h5>
+          <p> Precio por nicho: <strong id="price">S/ 1200</strong></p>
+          <p> Seleccionados: <span id="count">0</span></p>
+          <p>Total: <strong id="total">S/ 0</strong></p>
+          <button id="comprar" class="btn btn-primary w-100 mt-2">Comprar seleccionados</button>
+          <hr>
+          <h6 class="fw-bold text-secondary">Buscar nicho específico</h6>
+          <div class="input-group">
+            <input id="searchCode" type="text" class="form-control" placeholder="Ej: R3C5">
+            <button id="searchBtn" class="btn btn-outline-secondary">Buscar</button>
+          </div>
+          <div id="infoBox" class="small text-muted mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de Compra -->
+<div id="modal" class="modal fade" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Finalizar compra</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p>Estás por comprar <span id="buyCount">0</span> nicho(s). Total: <strong id="buyTotal">S/ 0</strong></p>
+        <form id="purchaseForm">
+          <input name="buyer" type="text" class="form-control mb-2" placeholder="Nombre completo" required>
+          <input name="doc" type="text" class="form-control mb-2" placeholder="DNI o RUC" required>
+          <input name="email" type="email" class="form-control mb-2" placeholder="Correo electrónico" required>
+          <input name="phone" type="tel" class="form-control mb-2" placeholder="Teléfono" required>
+          <button type="submit" class="btn btn-primary w-100 mt-2">Confirmar y generar comprobante</button>
+        </form>
+        <div id="purchaseMsg" class="mt-3 text-center fw-semibold"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-4 text-center shadow-sm mt-5">
+  <div class="container">
+    <p class="mb-0 small">&copy; 2025 Cementerio San Esperanza. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+AOS.init({duration: 800});
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 30) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+const planGrid = document.getElementById('planGrid');
+const rowsInput = document.getElementById('rows');
+const colsInput = document.getElementById('cols');
+const generateBtn = document.getElementById('generate');
+const occupyBtn = document.getElementById('randomOccupy');
+const price = 1200;
+const count = document.getElementById('count');
+const total = document.getElementById('total');
+const comprar = document.getElementById('comprar');
+let seats = [];
+let selected = [];
+
+function generateGrid() {
+  planGrid.innerHTML = '';
+  const rows = parseInt(rowsInput.value);
+  const cols = parseInt(colsInput.value);
+  planGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(40px, 1fr))`;
+  seats = [];
+  for (let r = 1; r <= rows; r++) {
+    for (let c = 1; c <= cols; c++) {
+      const seat = document.createElement('div');
+      seat.className = 'seat available';
+      seat.textContent = `${r}-${c}`;
+      seat.dataset.row = r;
+      seat.dataset.col = c;
+      seat.addEventListener('click', () => toggleSeat(seat));
+      planGrid.appendChild(seat);
+      seats.push(seat);
+    }
+  }
+}
+generateGrid();
+
+function toggleSeat(seat) {
+  if (seat.classList.contains('occupied')) return;
+  if (seat.classList.toggle('selected')) selected.push(seat);
+  else selected = selected.filter(s => s !== seat);
+  updateSummary();
+}
+
+function updateSummary() {
+  count.textContent = selected.length;
+  total.textContent = `S/ ${selected.length * price}`;
+}
+
+function randomOccupy() {
+  seats.forEach(s => {
+    s.classList.remove('occupied', 'selected');
+    if (Math.random() < 0.25) s.classList.add('occupied');
+  });
+  selected = [];
+  updateSummary();
+}
+occupyBtn.addEventListener('click', randomOccupy);
+generateBtn.addEventListener('click', generateGrid);
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const code = document.getElementById('searchCode').value.trim().toUpperCase();
+  const info = document.getElementById('infoBox');
+  const match = seats.find(s => `R${s.dataset.row}C${s.dataset.col}` === code);
+  if (!match) { info.textContent = "Nicho no encontrado."; return; }
+  planGrid.scrollIntoView({behavior:'smooth'});
+  match.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:600});
+  info.textContent = `Nicho ${code} - Estado: ${match.classList.contains('occupied') ? 'Ocupado' : 'Disponible'}`;
+});
+
+comprar.addEventListener('click', () => {
+  if (selected.length === 0) return alert('Seleccione al menos un nicho');
+  document.getElementById('buyCount').textContent = selected.length;
+  document.getElementById('buyTotal').textContent = `S/ ${selected.length * price}`;
+  new bootstrap.Modal(document.getElementById('modal')).show();
+});
+
+document.getElementById('purchaseForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const { buyer, doc, email, phone } = form;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+  const totalAmount = selected.length * price;
+
+  pdf.text("Comprobante de Compra - Cementerio San Esperanza", 10, 20);
+  pdf.text(`Cliente: ${buyer.value}`, 10, 35);
+  pdf.text(`Documento: ${doc.value}`, 10, 45);
+  pdf.text(`Correo: ${email.value}`, 10, 55);
+  pdf.text(`Teléfono: ${phone.value}`, 10, 65);
+  pdf.text("Nichos adquiridos:", 10, 80);
+  selected.forEach((s, i) => pdf.text(`• Fila ${s.dataset.row}, Columna ${s.dataset.col}`, 15, 90 + i * 10));
+  pdf.text(`Total: S/ ${totalAmount}`, 10, 120 + selected.length * 10);
+  pdf.save(`Comprobante_${buyer.value}.pdf`);
+
+  document.getElementById('purchaseMsg').innerHTML = `<div class='alert alert-success'>✅ Compra realizada con éxito. Se generó tu comprobante PDF.</div>`;
+  selected.forEach(s => s.classList.replace('selected', 'occupied'));
+  selected = [];
+  updateSummary();
+  form.reset();
+  setTimeout(() => bootstrap.Modal.getInstance(document.getElementById('modal')).hide(), 2500);
+});
+</script>
+</body>
+</html>
+
+

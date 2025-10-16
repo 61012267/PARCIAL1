@@ -1,0 +1,44 @@
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #f9fdff 0%, #fff6f3 100%);
+      overflow-x: hidden;
+    }
+    h1, h5, h4 { color: #004f5d; }
+    .navbar { background: rgba(255,255,255,0.9) !important; backdrop-filter: blur(10px); }
+    .plan-grid {
+      display: grid;
+      justify-content: center;
+      gap: 6px;
+      grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .plan-grid .seat {
+      width: 46px; height: 46px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600; cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .seat:hover { transform: scale(1.1); }
+    .seat.available { background: linear-gradient(180deg, #aef3ff, #d2f8ff); border: 2px solid #8ee2f6; color:#003b47; }
+    .seat.selected { background: linear-gradient(180deg, #ffe9b0, #fff4d0); border: 2px solid #ffdd90; color:#6c4700; }
+    .seat.occupied { background: linear-gradient(180deg, #ffbdb3, #ffdcd8); border: 2px solid #ffb0a3; color:#7a2020; cursor:not-allowed; }
+    .sticky-summary {
+      position: sticky; top: 100px;
+      background: #fff; border-radius: 12px; padding: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #009baf, #00bfa5);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #00bfa5, #009baf);
+    }
+    .fade-in { animation: fadeIn 0.6s ease forwards; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }

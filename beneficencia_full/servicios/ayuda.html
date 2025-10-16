@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayuda Social - SBC</title>
+  <link rel="stylesheet" href="/css/ayuda.css" />
+
+  <!-- Bootstrap + Iconos + Fuentes -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/d9cdfd874a.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    .hist-card {
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hist-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .hist-card img {
+      object-fit: cover;
+      height: 150px;
+      width: 150px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="../index.html">
+        <img src="../img/logo.png" style="width:42px;height:42px;border-radius:8px;"> SBC
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu3">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu3">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="../index.html#servicios-resumen" class="nav-link">Volver</a></li>
+          <li class="nav-item"><a href="#empadronamiento" class="nav-link">Empadronar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <h1 data-aos="fade-up">Ayuda Social</h1>
+      <p data-aos="fade-up" data-aos-delay="100" class="lead">Unimos corazones para apoyar a quienes más lo necesitan</p>
+    </div>
+  </header>
+
+  <!-- PROGRAMAS -->
+  <section class="py-5">
+    <div class="container">
+      <h3 data-aos="fade-right" class="mb-4">🌟 Programas destacados</h3>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="card p-3">
+            <h5><i class="fa-solid fa-scale-balanced me-2"></i> Apoyo Legal</h5>
+            <p>Orientación y asesoría en trámites básicos y derechos sociales.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card p-3">
+            <h5><i class="fa-solid fa-heart-pulse me-2"></i> Acompañamiento Psicológico</h5>
+            <p>Escucha activa, atención emocional y terapias breves familiares.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card p-3">
+            <h5><i class="fa-solid fa-briefcase me-2"></i> Inclusión Laboral</h5>
+            <p>Vinculación con empleadores y talleres para potenciar habilidades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPADRONAMIENTO -->
+  <section id="empadronamiento" class="py-5" style="background:linear-gradient(135deg,#e0f7fa,#fff1f2)">
+    <div class="container">
+      <h3 class="text-center mb-4" data-aos="fade-up">📝 Empadronamiento de ayuda económica</h3>
+      <p class="text-center text-muted" data-aos="fade-up" data-aos-delay="100">Registra a personas o familias que necesitan apoyo financiero o alimentario.</p>
+      <form id="empForm" class="mt-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input type="text" name="nombre" class="form-control" placeholder="Nombre completo" required>
+          </div>
+          <div class="col-md-6">
+            <input type="number" name="dni" class="form-control" placeholder="DNI" required>
+          </div>
+          <div class="col-md-6">
+            <input type="email" name="email" class="form-control" placeholder="Correo electrónico" required>
+          </div>
+          <div class="col-md-6">
+            <input type="tel" name="telefono" class="form-control" placeholder="Teléfono de contacto" required>
+          </div>
+          <div class="col-md-12">
+            <select name="tipoAyuda" class="form-select" required>
+              <option value="">Tipo de ayuda solicitada...</option>
+              <option>Alimentaria</option>
+              <option>Económica</option>
+              <option>Salud</option>
+              <option>Educativa</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <textarea name="descripcion" rows="4" class="form-control" placeholder="Describe brevemente la situación..." required></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Adjuntar ficha SISFOH (opcional)</label>
+            <input type="file" class="form-control">
+          </div>
+          <div class="col-12 text-center">
+            <button class="btn-main mt-3">Enviar Registro</button>
+          </div>
+        </div>
+        <div id="formMsg" class="mt-3 text-center"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- HISTORIAS EN CARDS HORIZONTALES -->
+  <section class="py-5">
+    <div class="container">
+      <h3 data-aos="fade-right"> Historias de impacto</h3>
+      <div class="row g-3 mt-3">
+        <div class="col-md-12">
+          <div class="card hist-card d-flex flex-row align-items-center p-2" data-bs-toggle="modal" data-bs-target="#histModal" data-title="Historia 1" data-text="Juan y su familia recibieron apoyo alimentario durante 3 meses.">
+            <img src="/img/historia4.jpg" alt="Historia 1">
+            <div class="ms-3">
+              <h5>Juan y su familia</h5>
+              <p class="mb-0 text-muted">Recibieron apoyo alimentario durante 3 meses.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="card hist-card d-flex flex-row align-items-center p-2" data-bs-toggle="modal" data-bs-target="#histModal" data-title="Historia 2" data-text="María pudo acceder a terapias psicológicas y mejorar su bienestar emocional.">
+            <img src="/img/historia2.jpg" alt="Historia 2">
+            <div class="ms-3">
+              <h5>María</h5>
+              <p class="mb-0 text-muted">Accedió a terapias psicológicas y mejoró su bienestar emocional.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="card hist-card d-flex flex-row align-items-center p-2" data-bs-toggle="modal" data-bs-target="#histModal" data-title="Historia 3" data-text="Familias lograron capacitación laboral y oportunidades de empleo dignas.">
+            <img src="/img/historia3.jpg" alt="Historia 3">
+            <div class="ms-3">
+              <h5>Familias capacitadas</h5>
+              <p class="mb-0 text-muted">Lograron capacitación laboral y oportunidades de empleo dignas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PARA HISTORIAS -->
+  <div class="modal fade" id="histModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="histModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="histModalText"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4">
+    <div class="container">
+      <p class="mb-2">© 2025 San Esperanza - Programa de Ayuda Social</p>
+      <div>
+        <a href="#"><i class="fa-brands fa-facebook-f fa-lg"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram fa-lg"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp fa-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+
+    // Navbar scroll effect
+    window.addEventListener("scroll", () => {
+      document.querySelector(".navbar").classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // Empadronamiento form
+    document.getElementById("empForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formMsg").innerHTML =
+        "<div class='alert alert-success mt-3'>✅ Registro enviado correctamente. Nos pondremos en contacto pronto.</div>";
+      e.target.reset();
+    });
+
+    // Mostrar historia en modal al hacer clic
+    const histModalTitle = document.getElementById('histModalTitle');
+    const histModalText = document.getElementById('histModalText');
+
+    document.querySelectorAll('.hist-card').forEach(card => {
+      card.addEventListener('click', () => {
+        histModalTitle.textContent = card.dataset.title;
+        histModalText.textContent = card.dataset.text;
+      });
+    });
+  </script>
+</body>
+</html>
+
